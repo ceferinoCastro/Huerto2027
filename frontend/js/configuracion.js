@@ -47,6 +47,8 @@ export const ENDPOINT_HISTORIAL_EDUCATIVO = (localidad,variable,horas,puntos=60,
  return url.toString();
 };
 
+export const ENDPOINT_CARTELES = API_V1 + "/carteles";
+
 export const ENDPOINT_CAMPANIA_ACTIVA = colegioId => {
  const url=new URL(API_V1 + "/campanias/activa");
  url.search=new URLSearchParams({colegio_id:colegioId});

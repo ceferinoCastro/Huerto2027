@@ -1,3 +1,5 @@
+import { fetchCarteles } from "./api.js?v=9";
+
 export const SENSOR_GROUP_CATALOG = Object.freeze([
   { key: "air", label: "Aire", accent: "#2389bd" },
   { key: "plant", label: "Planta", accent: "#85d357" },
@@ -56,9 +58,7 @@ function mapearCartelVisual(cartel) {
 }
 
 export async function cargarCatalogoVisual() {
-  const response = await fetch("/api/v1/carteles");
-  if (!response.ok) throw new Error("No fue posible cargar el catálogo de carteles");
-  const data = await response.json();
+  const data = await fetchCarteles();
   const items = Array.isArray(data.items) ? data.items : [];
   return items.filter(cartelEsVisible).map(mapearCartelVisual);
 }
