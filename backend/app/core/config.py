@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     mongodb_database: str = "agromonitor"
     mongodb_timeout_ms: int = Field(default=5000, ge=1)
     enable_diagnostics: bool = False
+    api_token: SecretStr = SecretStr("")
+    zentra_admin_key: SecretStr = SecretStr("")
 
     model_config = SettingsConfigDict(
         env_file=BACKEND_DIR / ".env",

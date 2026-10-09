@@ -1,3 +1,5 @@
+import asyncio
+from app.api.routes.zentra_sync import router as zentra_router
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
@@ -47,6 +49,9 @@ def create_app(
         version=app_settings.app_version,
         lifespan=lifespan,
     )
+    application.state.zentra_settings = app_settings
+    application.state.zentra_lock = asyncio.Lock()
+    application.include_router(zentra_router, prefix=app_settings.api_v1_prefix)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=ADMIN_FRONTEND_ORIGINS,

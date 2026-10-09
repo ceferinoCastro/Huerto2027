@@ -1,4 +1,4 @@
-import {ApiError,actualizarCampania,actualizarAsociacion,actualizarCartel,analizarCsvHanna,cancelarCampania,corregirAsignacionHanna,crearAsociacion,crearCampania,crearCartel,eliminarAsociacion,eliminarCartel,fetchAsociaciones,fetchCampanias,fetchCampaniaActiva,fetchCarteles,fetchColegios,fetchDataloggersHanna,fetchMedicionesPlantas,fetchPromediosPlantas,fetchResumenLocalidad,fetchSensores,fetchUltimasEducativas,finalizarCampania,guardarMedicionesPlantas,importarCsvHanna,reemplazarHanna} from "./api.js?v=6";
+import {requestJSON,ApiError,actualizarCampania,actualizarAsociacion,actualizarCartel,analizarCsvHanna,cancelarCampania,corregirAsignacionHanna,crearAsociacion,crearCampania,crearCartel,eliminarAsociacion,eliminarCartel,fetchAsociaciones,fetchCampanias,fetchCampaniaActiva,fetchCarteles,fetchColegios,fetchDataloggersHanna,fetchMedicionesPlantas,fetchPromediosPlantas,fetchResumenLocalidad,fetchSensores,fetchUltimasEducativas,finalizarCampania,guardarMedicionesPlantas,importarCsvHanna,reemplazarHanna} from "./api.js?v=6";
 
 const localidades={colchane:"Colchane",camina:"Camiña",huara:"Huara","la-tirana":"La Tirana",pica:"Pica",huayquique:"Huayquique"};
 const pistasColegio={colchane:"colchane",camina:"camina",huara:"huara","la-tirana":"tirana",pica:"pica",huayquique:"huayquique"};
@@ -488,3 +488,24 @@ $("#campaign-finish-close").onclick=()=>{if(!campaignState.busy){campaignState.f
 $("#plants-fecha").value=new Date().toISOString().slice(0,10);
 crearCamposPlantas();
 cargarLocalidad();
+
+$("#zentra-form").onsubmit = async event => {
+ event.preventDefault();
+ const form = event.currentTarget, data = new FormData(form);
+ const button = form.querySelector("button"), status = $("#zentra-status");
+ button.disabled = true;
+ status.textContent = "Consultando Zentra…";
+ try {
+  const {equipo, insertadas, existentes, pendiente} = await requestJSON("/admin/zentra/importar", {
+   method: "POST",
+   headers: {"X-Zentra-Admin-Key": data.get("clave")},
+   body: JSON.stringify({localidad: data.get("localidad"), desde: data.get("desde") || null, hasta: data.get("hasta") || null})
+  });
+  status.textContent = equipo + ": " + insertadas + " lecturas nuevas, " + existentes + " existentes."
+   + (pendiente ? " El intervalo se limitó a nueve días. Si faltan datos, usa el rango histórico." : "");
+ } catch (error) {
+  status.textContent = "No se pudo importar: " + error.message;
+ } finally {
+  button.disabled = false;
+ }
+};

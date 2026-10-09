@@ -58,6 +58,7 @@ class FrontendHandler(SimpleHTTPRequestHandler):
             data=body,
             headers={
                 "Accept": "application/json",
+                **({"X-Zentra-Admin-Key": self.headers["X-Zentra-Admin-Key"]} if self.path == "/api/v1/admin/zentra/importar" and self.headers.get("X-Zentra-Admin-Key") else {}),
                 "Content-Type": self.headers.get("Content-Type", "application/json"),
             },
             method=self.command,

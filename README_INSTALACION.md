@@ -56,3 +56,17 @@ curl http://localhost:8000/api/v1/           # backend responde
 curl -I http://localhost:5600/                # frontend2 sirve
 ```
 Abrir el frontend en navegador y confirmar que carga datos sin errores CORS/502 en consola.
+
+## Sincronización Zentra desde frontend2
+
+Configure `API_TOKEN` (el valor completo del encabezado Authorization usado
+en el sincronizador anterior) y `ZENTRA_ADMIN_KEY` (una clave larga y distinta)
+en `backend/.env`. Reinicie FastAPI. En desarrollo, ejecute `frontend2/servidor.py`
+desde su carpeta y abra **Sincronización Zentra**. Ingrese la clave administrativa
+y elija un huerto. Para la primera prueba, escoja un día conocido. Repita la
+importación: las lecturas existentes deben contarse sin volver a insertarse.
+
+La carga incremental retrocede una hora para recuperar lecturas tardías. Si hay
+una brecha superior a nueve días, puede completar el historial por intervalos.
+Ejecute un solo proceso importador; el bloqueo es local al proceso. Detenga el
+sincronizador anterior antes de habilitar este módulo en la misma base.

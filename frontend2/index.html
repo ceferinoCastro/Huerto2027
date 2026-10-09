@@ -38,6 +38,7 @@
       <button class="tab-button" type="button" data-tab="hanna" aria-selected="false">Cargar CSV Hanna</button>
       <button class="tab-button" type="button" data-tab="campaigns" aria-selected="false">Campañas del huerto</button>
       <button class="tab-button" type="button" data-tab="posters" aria-selected="false">Carteles educativos</button>
+      <button class="tab-button" type="button" data-tab="zentra" aria-selected="false">Sincronización Zentra</button>
     </nav>
 
     <section id="associations-view" class="tab-view">
@@ -336,9 +337,21 @@
         </div>
       </section>
     </section>
+    <section id="zentra-view" class="tab-view panel" hidden>
+      <h2>Sincronización Zentra</h2>
+      <p>Deja ambas fechas vacías para actualizar desde la última lectura. Para recuperar datos históricos, selecciona hasta diez días.</p>
+      <form id="zentra-form" class="form-grid">
+        <label>Huerto <select name="localidad"><option>pica</option><option>colchane</option><option value="camina">Camiña</option><option>huara</option><option value="la-tirana">La Tirana</option></select></label>
+        <label>Desde <input name="desde" type="date"></label>
+        <label>Hasta <input name="hasta" type="date"></label>
+        <label>Clave administrativa <input name="clave" type="password" required autocomplete="off"></label>
+        <button class="primary-button" type="submit">Importar lecturas</button>
+      </form>
+      <p id="zentra-status" role="status"></p>
+    </section>
   </main>
 
   <footer>Huerto Vivo Escolar · Configuración administrativa local</footer>
-  <script type="module" src="app.js?v=11"></script>
+  <script type="module" src="app.js?v=12"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import {ENDPOINT_CAMPANIA_ACTIVA,ENDPOINT_HISTORIAL_EDUCATIVO,ENDPOINT_ULTIMAS_EDUCATIVAS,USAR_API} from "./configuracion.js?v=7";
+import {ENDPOINT_CAMPANIA_ACTIVA,ENDPOINT_CARTELES,ENDPOINT_HISTORIAL_EDUCATIVO,ENDPOINT_ULTIMAS_EDUCATIVAS,USAR_API} from "./configuracion.js?v=8";
 
 async function solicitarJSON(url){
  const response=await fetch(url,{headers:{Accept:"application/json"},cache:"no-store"});
@@ -19,4 +19,9 @@ export async function fetchHistorialEducativo(localidad,variable,horas=24,puntos
 export async function fetchCampaniaActiva(colegioId){
  if(!USAR_API||!colegioId)return null;
  return solicitarJSON(ENDPOINT_CAMPANIA_ACTIVA(colegioId));
+}
+
+export async function fetchCarteles(){
+ if(!USAR_API)return {items:[]};
+ return solicitarJSON(ENDPOINT_CARTELES);
 }

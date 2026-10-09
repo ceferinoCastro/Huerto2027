@@ -1,7 +1,7 @@
 import {localidades,sensores} from "./datos-demo.js?v=8";
-import {fetchCampaniaActiva,fetchHistorialEducativo,fetchUltimasEducativas} from "./api.js?v=8";
+import {fetchCampaniaActiva,fetchHistorialEducativo,fetchUltimasEducativas} from "./api.js?v=9";
 import {svgGrafico,svgGraficoCrecimiento,svgGraficoTemperaturaAgua,svgGraficoTemperaturas} from "./graficos.js?v=10";
-import {cargarCatalogoVisual,SENSOR_GROUP_CATALOG} from "./catalogo-carteles.js?v=3";
+import {cargarCatalogoVisual,SENSOR_GROUP_CATALOG} from "./catalogo-carteles.js?v=4";
 
 let SENSOR_CARD_CATALOG=[];
 import {estadoCartel} from "./estado-carteles.js?v=3";

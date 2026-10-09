@@ -169,6 +169,11 @@ class MongoDatabase:
         )
         self._database = self._client[self._settings.mongodb_database]
 
+    def zentra_readings(self):
+        if self._database is None:
+            raise RuntimeError("MongoDB no está disponible")
+        return self._database["lecturas"]
+
     async def ping(self) -> None:
         if self._client is None:
             raise RuntimeError("MongoDB client is not initialized")

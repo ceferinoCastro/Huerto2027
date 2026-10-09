@@ -142,7 +142,8 @@ def _crop_data() -> dict:
 
 def test_dynamic_catalog_fetches_the_carteles_endpoint_and_maps_the_backend_shape() -> None:
     assert "export async function cargarCatalogoVisual" in CATALOG
-    assert 'fetch("/api/v1/carteles")' in CATALOG
+    assert 'import { fetchCarteles } from "./api.js' in CATALOG
+    assert "await fetchCarteles()" in CATALOG
     assert "SENSOR_CARD_CATALOG" not in CATALOG
     items = _catalog_data()
     assert len(items) == 11
